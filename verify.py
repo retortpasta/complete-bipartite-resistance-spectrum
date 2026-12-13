@@ -69,6 +69,7 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Use Python without -O.')
     check_threshold()
-    for pair in [(7, 5), (9, 3), (10, 3), (11, 4), (13, 5), (14, 5), (18, 6)]:
+    for pair in [(1, 1), (5, 1), (3, 3), (5, 4), (6, 2), (5, 3), (6, 4),
+                 (7, 5), (7, 4), (8, 4), (9, 3), (10, 3), (11, 4), (13, 5), (14, 5), (18, 6)]:
         check_network(*pair)
     print('Exact resistance, local-rule, reconstruction, and threshold checks passed.')

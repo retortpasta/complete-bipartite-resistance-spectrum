@@ -11,12 +11,12 @@
 \definecolor{accent}{HTML}{026D71}
 \definecolor{ink}{HTML}{172A3A}
 \definecolor{faint}{HTML}{607888}
-\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Yusuke Saito},pdftitle={Recovering complete bipartite graphs from resistance data}}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Yusuke Saito},pdftitle={Complete bipartite graphs are determined by their resistance spectra}}
 \pagestyle{fancy}\fancyhf{}
 \newcommand{\currentid}{RESISTANCE DISTANCES}
 \fancyhead[L]{\sffamily\footnotesize\color{faint} DISCRETE MATHEMATICS \enspace / \enspace RESEARCH NOTE}
 \fancyhead[R]{\sffamily\footnotesize\color{accent}\currentid}
-\fancyfoot[L]{\sffamily\footnotesize\color{faint} YUSUKE SAITO \enspace / \enspace 11 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint} YUSUKE SAITO \enspace / \enspace 13 DECEMBER 2026}
 \fancyfoot[R]{\sffamily\footnotesize\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -39,150 +39,348 @@
 \setlength{\emergencystretch}{4em}
 \begin{document}\color{ink}
 \begin{center}
-{\LARGE\bfseries\color{navy} Recovering complete bipartite graphs from resistance data}\par\vspace{1mm}
+{\LARGE\bfseries\color{navy} Complete bipartite graphs are determined\\[1mm] by their resistance spectra}\par\vspace{1mm}
 {\large Yusuke Saito}\par
-{\small\sffamily\color{faint} 11 December 2026 \quad / \quad AI-assisted with OpenAI Codex \quad / \quad Unrefereed}
+{\small\sffamily\color{faint} 13 December 2026 \quad / \quad AI-assisted with OpenAI Codex \quad / \quad Unrefereed}
 \end{center}
-\subsection{Result}
+\textbf{Abstract.} Assign one ohm to each edge of a finite connected simple graph. We show that the multiset of effective resistances between distinct vertices determines every complete bipartite graph up to isomorphism. This gives a proposed proof of Conjecture 4.1 of Liu, Pan, Jin and Li. In the three-value case the main obstruction is a vertex incident with both a smallest and a largest resistance. We exclude such vertices by counting long pairs in neighborhoods and then by decomposing the trace of an auxiliary adjacency matrix. The argument is analytic throughout.
 
-Let every edge of a finite connected simple graph have resistance one. Write its effective resistances between unordered pairs of distinct vertices into a single multiset, retaining the multiplicities and discarding the vertex labels.
+\subsection{1. Statement and electrical identities}
 
-\textbf{Theorem.} For integers \(m>n\ge 3\) satisfying \(3m\ge 7n+4\), the resistance multiset of \(K_{m,n}\) determines that graph among all finite connected simple graphs.
+\textbf{Theorem.} Let \(m,n\) be positive integers. If a finite connected simple graph \(G\) has the same multiset of pairwise effective resistances as \(K_{m,n}\), with unit edge resistances in both graphs, then \(G\) is isomorphic to \(K_{m,n}\).
 
-\textbf{Theorem for a part of size three.} Every \(K_{3,m}\), for every positive integer \(m\), is determined by its resistance multiset among all finite connected simple graphs. The proof combines the analytic criterion, a separate argument at \(m=8\), a finite exhaustion for \(m=5,6,7\), and the previously established small cases. The same exhaustion settles \(K_{4,6}\).
+Liu, Pan, Jin and Li {[}1{]} establish the balanced and almost balanced cases, the case of a part of size two, and the range \(m>3n+1\) for \(m\ge n\). We give the details for all sizes. Our earlier note {[}2{]} treated some further families. Here the small cases also follow directly, without a graph census.
 
-\textbf{Theorem for bipartite competitors.} For all positive \(m,n\), every connected simple bipartite graph with the resistance multiset of \(K_{m,n}\) is isomorphic to it. When both target parts have size at least two, every graph with this multiset is also 2-connected. In particular, any counterexample to the general conjecture must be 2-connected and contain an odd cycle.
-
-Liu, Pan, Jin and Li prove the result for \(m>3n+1\), for balanced and almost balanced parts, and when the smaller part has two vertices. Their Conjecture 4.1 asks for all pairs of parts. This note extends the imbalance range to an asymptotic ratio of \(7/3\). For example it covers \(K_{3,9}\), \(K_{4,11}\) and \(K_{5,13}\).
-
-\href{https://arxiv.org/html/2512.14195v1}{Primary source, Theorems 3.1--3.4 and Conjecture 4.1}
-
-\subsection{1. Electrical identities}
-
-Write \(N=m+n\), \(L\) for the graph Laplacian, \(P=I-\mathbf1\mathbf1^T/N\), and \(L^+\) for the Moore--Penrose inverse. With \(e_i\) a coordinate vector and \(R\) the hollow matrix of labeled resistances, unit-current injection gives
+The multiset has one entry for each unordered pair of distinct vertices, so it fixes the order \(N=m+n\). Assume \(m\ge n\). Let \(D_i\) be the degree of \(i\), \(N(i)\) its neighbor set, and \(A_{ij}\) the adjacency indicator. A \textbf{partner} of \(i\) means another vertex, whether adjacent or not. Let \(L\) be the Laplacian of \(G\), \(L^+\) its Moore--Penrose inverse, \(R\) the labeled resistance matrix and \(J\) the all-ones matrix. Writing \(\Pi=I-J/N\) gives
 
 \[
-R_{ij}=(e_i-e_j)^T L^+(e_i-e_j),\qquad L^+=-PRP/2.
+ R_{ij}=(e_i-e_j)^T L^+(e_i-e_j),\qquad L^+=-\tfrac12\Pi R\Pi .
 \]
 
-Indeed the first expression is the voltage drop for the demand \(e_i-e_j\). Expand it into diagonal and off-diagonal entries of \(L^+\). The diagonal terms disappear under double centering, giving the second expression because \(PL^+P=L^+\). In particular, a labeled \(R\) recovers \(L\) and hence every edge.
+The first identity computes the voltage drop under unit current. The second follows by expanding and double centering, since \(L^+\mathbf1=0\). Consequently a labeled resistance matrix determines \(L\) and every edge. Also \(\sum_{ij\in E(G)}R_{ij}=N-1\) by summing the quadratic forms over edges and using \(\operatorname{tr}(L^+L)=N-1\).
 
-For later use set \(f_x=mn(R_{xv}-R_{xu})\) for a fixed pair \(u,v\). Expansion of \(R\) gives
+For the target, the Laplacian acts by \(m\) on the zero-sum subspace of the \(n\)-vertex part, by \(n\) on its counterpart in the \(m\)-vertex part, and by \(N\) along the remaining direction perpendicular to \(\mathbf1\). A demand across parts has squared projection lengths \(1-1/n\), \(1-1/m\) and \(1/n+1/m\) on these three spaces. Thus the scaled matrix \(S=mnR\) has the following multiset, merging equal values.
 
-\[
-Lf=2mn(e_u-e_v).
-\]
-
-In particular \(f\) is harmonic at every other vertex. The same identity evaluated at \(u\) and divided by \(mn\) gives the local rule
-
-\[
-2=\deg(u)R_{uv}+\sum_{x\sim u}(R_{ux}-R_{vx}).
-\]
-
-We use the resistance triangle inequality and its equality case. For \(x\) different from \(u,v\), the voltage \(f_x\) lies between the terminal voltages by the harmonic maximum principle. It can equal the terminal value at \(u\) only if all paths from \(x\) to \(v\) pass through \(u\). To see this, equality propagates to every neighbor of a harmonic vertex and hence along every path up to the first terminal. The resulting voltage inequalities give \(|R_{xv}-R_{xu}|\le R_{uv}\) with strict inequality if the graph has no cut vertex. If \(t\) is a cut vertex separating \(x\) and \(y\), the unit current passes through \(t\) and \(R_{xy}=R_{xt}+R_{ty}\).
-
-In \(K_{m,n}\) the Laplacian acts by \(m\) on zero-sum vectors supported on the part of size \(n\), by \(n\) on those supported on the part of size \(m\), and by \(N\) on vectors that are constant on each part and perpendicular to \(\mathbf1\). Substitution into the voltage formula gives the three distinct values
-
-\[
-a=\frac2m,\qquad b=\frac{m+n-1}{mn},\qquad c=\frac2n
-\]
-
-with multiplicities \(\binom n2\), \(mn\) and \(\binom m2\), respectively. For the cross value, the squared projections of a cross demand onto the three spaces are \(1-1/n\), \(1-1/m\) and \(1/n+1/m\). Our hypothesis gives \(m>2n\) and \(a<b<c\).
-
-\subsection{2. Recognizing the short-distance classes}
-
-Suppose \(H\) has the same resistance multiset. Its number of vertices is \(N\), as recovered from the multiset size. Write \(t_i=N-1-\deg_H(i)\) for the degree of vertex \(i\) in the complement graph. For any pair \(i,j\), the edge \(ij\) if present and all length-two paths between them are parallel in the network consisting of these paths alone. If \(A_{ij}\) indicates adjacency, the number of common neighbors is at least \(\deg i+\deg j-2A_{ij}-(N-2)\). By deleting other edges we can only reduce conductance. Therefore \[
-1/R_{ij}\ge A_{ij}+\tfrac12|N(i)\cap N(j)|
-\ge (N-t_i-t_j)/2 .
-\] Since \(R_{ij}\ge a=2/m\), we get \(t_i+t_j\ge n\) for all \(i\ne j\).
-
-Suppose \(uw,vw\) are distinct pairs of resistance \(a\). Set \(s=e_u+e_v-2e_w\) and let \(\overline L\) be the complement Laplacian. Expanding in complement degrees and adjacency indicators gives \[
- s^T\overline Ls=t_u+t_v+4t_w-2\overline A_{uv}
-          +4\overline A_{uw}+4\overline A_{vw}
- \ge 2n-2.
-\] Indeed \(t_u+t_w\) and \(t_v+t_w\) are each at least \(n\). As \(L+\overline L=NP\) and \(s^Ts=6\), we have \(s^TLs\le6N-2n+2\). Cauchy--Schwarz in an eigenbasis of \(L\) on \(\mathbf1^\perp\) yields \[
- 4a-R_{uv}=s^TL^+s\ge \frac{36}{s^TLs}\ge \frac{36}{6N-2n+2}.
-\] The first equality is the polarization identity for \(s=(e_u-e_w)+(e_v-e_w)\). The right side exceeds \(4a-b\) when \[
- 3m^2-mn-2m-14n^2-9n-1>0.
-\] In fact, on writing \(k=3m-7n\), three times the left side is \(k^2+13kn-2k-41n-3\), positive for \(k\ge4\) and \(n\ge3\). We conclude \(R_{uv}<b\) and hence \(R_{uv}=a\).
-
-Thus equality or short resistance defines an equivalence relation. Every short class has size at most \(n\) by the total multiplicity of \(a\).
-
-\subsection{3. Recovering twins by harmonicity}
-
-Fix a short pair \(u,v\). Their terminal values \(f_u,f_v\) are \(2n,-2n\). For \(x\) outside this pair either both \(R_{xu},R_{xv}\) are \(a\) or both belong to \(\{b,c\}\). Every such \(f_x\) is a multiple of \(h=m-n+1\) because \(mn(c-b)=h\). Reducing \(Lf=0\) at \(x\) modulo \(h\) gives
-
-\[
-2n\big(\mathbf1_{xu\in E}-\mathbf1_{xv\in E}\big)\equiv0\pmod h.
-\]
-
-If \(h\) does not divide \(2n\), this forces \(u\) and \(v\) to have identical neighborhoods outside the pair. Since \(h>n\), the only exceptional case has \(h=2n\) and \(m=3n-1\).
-
-In the exceptional case, the 2-connectivity proved in Section 5 gives \(|f_x|<2n\) at every nonterminal. Since \(h=2n\) divides \(f_x\), we have \(f_x=0\). Harmonicity again forces identical external neighborhoods.
-
-For any short pair of these twins let \(A_{uv}\) be its adjacency indicator. Their common degree \(k\) satisfies \(L(e_u-e_v)=(k+A_{uv})(e_u-e_v)\). It follows that \(a=2/(k+A_{uv})\), so each endpoint of a short pair has degree at least \(m-1\).
-
-\subsection{4. Separating the large distances}
-
-Let \(u\) be an endpoint of a short pair and suppose \(R_{uv}=c\) for some \(v\). Put \(k=\deg u\). Among the neighbors of \(u\) at most \(n-1\) belong to its short class. The local rule and \(R_{vx}\le c\) give
-
-\[
-2\ge k a+(k-n+1)(b-a)\ge (m-1)a+(m-n)(b-a).
-\]
-
-The last expression equals \(2+((m-n)(m-n-1)-2n)/(mn)\), strictly greater than two since \(m>2n\) and \(n\ge3\). Hence the sets of endpoints of short and long pairs are disjoint. Their respective sizes are at least \(n\) and \(m\) by the multiplicities. As there are only \(N\) vertices, the two sets have exactly those sizes. Every pair in the first set is short, every pair in the second is long, and every cross pair has resistance \(b\). This is the labeled resistance matrix of \(K_{m,n}\) after a permutation of labels. Double centering and inversion recover its Laplacian, proving the theorem.
-
-\subsection{5. Excluding cut vertices at every imbalance}
-
-Let \(m\ge n\ge2\). At \(m=n\) the ratio of largest to smallest resistance is less than two. The same holds at \(m=n+1\). A cut vertex would give an additive triple of distances, which rules out these cases. For \(m\ge n+2\) the three distinct distances in Section 1 are ordered \(a<b<c\). If a sum of two allowed values is again allowed, the only possibilities are \(a+a=b\) at \(m=3n+1\), \(a+a=c\) at \(m=2n\), and \(a+b=c\) at \(m=3n-1\), as direct substitution shows. In particular \(2b>c\) when \(n>1\). These parameter choices are distinct.
-
-Suppose \(t\) were a cut vertex. For any component \(D\) after removal of \(t\), every resistance between \(t\) and \(D\) can be measured in the subgraph induced by \(D\cup\{t\}\). Other components are attached only at \(t\) and carry no current. Its minimum resistance is at least \(2/(|D|+1)\) by comparison with the complete graph on that many vertices.
-
-In the two double-value cases all vertices must have resistance \(a\) to \(t\), since distances across different components add. Thus every component has at least \(m-1\) vertices. This would give \(N\ge2m-1\), impossible for \(m\ge n+2\).
-
-In the case \(m=3n-1\), additivity forces exactly two components. The vertices in one component are all at distance \(a\) from \(t\) and those in the other all at distance \(b\). Indeed the distance for a single vertex forces the opposite type in any other component. Three components cannot have pairwise opposite types. The first component has at least \(m-1\) vertices. The second together with \(t\) contains at most \(n+1\) vertices. Its resistances to \(t\) are at least \(2/(n+1)\), strictly greater than \(b\) since \[
- 2mn-(m+n-1)(n+1)=2(n-1)^2>0\qquad(m=3n-1).
-\] The contradiction proves 2-connectivity in all cases.
-
-\subsection{6. All bipartite competitors}
-
-Order the target parts as \(n\le m\). If the competitor is bipartite, its part sizes \(p\le q\) sum to \(N\). Its labeled edge set is contained in the corresponding \(K_{p,q}\). Write \(F\) for the sum of all unordered pairwise resistances, also called the Kirchhoff index. Summing the explicit resistances, or multiplying the trace of \(L^+\) by \(N\), gives \[
- F(K_{p,q})=\frac{N^2(N-1)}{pq}-2N+1 .
-\] Rayleigh monotonicity gives \(F(K_{m,n})=F(H)\ge F(K_{p,q})\), whence \(pq\ge mn\) and \(q\le m\). If \(q=m\), the two complete bipartite graphs coincide up to labels. Any deleted edge strictly increases the effective resistance between its endpoints: the edge was in parallel with the network after deletion. The competitor is connected, so deletion of even one edge would make \(F(H)>F(K_{p,q})\). Therefore \(H=K_{p,q}\).
-
-It remains to exclude \(q<m\). This requires \(m-n\ge2\), so the minimum target resistance is \(2/m\) if \(n\ge2\). For \(n=1\), the target is a star whose multiset consists of \(N-1\) entries of value one and all remaining entries of value two. A connected graph with all resistances at least one must be a tree, since every edge on a cycle has resistance less than one. On a tree resistance is graph distance, so diameter at most two forces a star. We may therefore assume \(n\ge2\). When \(p<q\), every resistance in \(K_{p,q}\) is at least \(2/q>2/m\), by the three formulas and \(q-p\ge1\). When \(p=q=N/2\), the minimum resistance is \(4(N-1)/N^2\), also strictly larger than \(2/m\) because \((m-n)N>2m\). Deleting edges never decreases a resistance, so both possibilities contradict the multiset. The case \(N=2\) has only one connected graph.
-
-\subsection{7. The entire family with a part of size three}
-
-At \(m=3n-1\), \(n\ge3\), the conclusion of Section 3 holds even without the short-class estimate from Section 2. Take a short pair \(u,v\). Section 5 gives \(|f_x|<2n\) at nonterminals. The three nonzero positive differences of the scaled resistances are \(2n-2,2n,4n-2\). Therefore every nonterminal voltage is divisible by \(2n-2\), and \(2n-2\) does not divide \(2n\). The harmonic congruence at each nonterminal shows that \(u,v\) are twins. The transposition of twins preserves the graph and all resistances. If \(uw\) and \(vw\) are both short, swapping \(u\) and \(w\) proves \(uv\) short too. Short classes therefore have size at most \(n\). Section 4 now applies since \(m>2n\).
-
-For \(K_{3,m}\), the original paper and the star case cover \(m=1,2,3,4\). The boundary argument covers \(m=8\). The imbalance theorem covers \(m\ge9\). To finish \(m=5,6,7\) we generated each simple biconnected graph of the corresponding order once up to isomorphism, using nauty's \texttt{geng\ -C}. Section 5 justifies this restriction. For order ten we also tested \(K_{4,6}\).
-
-\begin{longtable}[]{@{}lrrr@{}}
+\begin{longtable}[]{@{}lcr@{}}
 \toprule\noalign{}
-Target & Graphs generated & After pairwise bounds & Exact matches \\
+Location in the target & Scaled value & Multiplicity \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\(K_{3,5}\) & 7,123 & 256 & 1 \\
-\(K_{3,6}\) & 194,066 & 1,173 & 1 \\
-\(K_{3,7}\) & 9,743,542 & 3,452 & 1 \\
-\(K_{4,6}\) & 9,743,542 & 189,343 & 1 \\
+Within the smaller part & \(a=2n\) & \(\binom n2\) \\
+Across parts & \(b=m+n-1\) & \(mn\) \\
+Within the larger part & \(c=2m\) & \(\binom m2\) \\
 \end{longtable}
 
-Here is why the filters preserve every candidate. With \(i,j\) fixed and \(A\) their adjacency indicator, shorting all other vertices together yields \[
- R_{ij}\ge (d_i+d_j-2A)/(d_i d_j-A).
-\] Indeed the two stars incident to \(i,j\) reduce to two parallel-edge bundles joined in series, in parallel with the optional edge. Deleting every edge except the direct edge and the two-edge paths gives \(1/R_{ij}\ge A+|N(i)\cap N(j)|/2\). For each pair mark which target values fit both bounds. For each subset of target values, the sum of its target multiplicities cannot exceed the number of pairs permitting some value in that subset.
+Our main tool is the local identity, valid for each \(j\ne i\),
 
-The survivors are checked using integer fraction-free elimination on the grounded Laplacian. If \(M\) is that matrix, the program computes an integer \(D>0\) and a matrix \(B\) and explicitly checks \(MB=DI\) before using \(B/D\) as the inverse. Padding by a zero ground row and column, the pairwise resistance is \((B_{ii}+B_{jj}-2B_{ij})/D\). Exact cross multiplication and multiplicity matching leave one graph in each row. Its degrees define the two parts, and the program verifies every adjacency against those parts. The counts of generated biconnected graphs also match \href{https://oeis.org/A002218}{OEIS A002218}. The enumeration relies on the isomorph-free generator from \href{https://users.cecs.anu.edu.au/~bdm/nauty/}{McKay and Piperno's nauty}.
+\[
+ q_i:=2mn-\sum_{x\sim i}S_{ix}
+     =\sum_{x\sim i}(S_{ij}-S_{xj}). \tag{1}
+\]
 
-Run \texttt{python3\ -I\ -B\ run\_census.py} with \texttt{nauty-geng} or \texttt{geng} on the executable path and a GCC- or Clang-compatible C++17 compiler. An explicit generator path can be supplied with \texttt{-\/-geng}. The original run used nauty 2.7. The checker validates each census row, generator exit and solver exit.
+In fact \(L(S_{\cdot j}-S_{\cdot i})=2mn(e_i-e_j)\), by expanding the resistances. Its \(i\)-th coordinate gives (1). At a minimum pair \(ij\), we have \(q_i\le S_{ij}A_{ij}\). At a maximum pair we have \(q_i\ge S_{ij}A_{ij}\). In particular an endpoint of a minimum pair cannot be incident with an edge attaining a strictly larger maximum.
 
-\subsection{8. Scope and verification}
+For \(x=e_i-e_j\), Cauchy--Schwarz on \(\mathbf1^\perp\) gives
 
-The general conjecture includes pairs outside this range. For example \(K_{5,7}\) satisfies neither this sufficient condition nor the parameter families established in the cited paper. The proof uses the simplicity and unit conductances of the graph. In particular the Euclidean argument uses an upper bound for \(L\) supplied by the complete simple graph.
+\[
+ R_{ij}(D_i+D_j+2A_{ij})=(x^TL^+x)(x^TLx)\ge4. \tag{2}
+\]
 
-The accompanying Python script verifies the multiset from an exact grounded Laplacian inverse, reconstructs that Laplacian from the labeled resistance entries, and illustrates the threshold. The tests use rational arithmetic and include the first qualifying larger part for each \(3\le n\le100\). The analytic and finite arguments are given in Sections 1--7. Literature checked on 11 December 2026 includes the original preprint and later searches by title and conjecture. The analysis has not undergone peer review.
+Equality holds exactly when \(x\) is an eigenvector of \(L\), equivalently when \(i,j\) have identical neighbors outside their pair. We call such vertices twins. Swapping them is an automorphism. For a nonedge we also use \(R_{ij}\ge1/D_i+1/D_j\): sending one unit of current costs at least \(1/D_i\) in the incident edges of \(i\) and \(1/D_j\) at \(j\) by Cauchy--Schwarz, and the two sets of edges are disjoint.
+
+\subsection{2. The cases with a small part or at most two values}
+
+For \(n=1\) the target has resistances one and, when present, two. An edge on a cycle has resistance less than one by the parallel path along the cycle. Thus \(G\) is a tree. Its resistances are graph distances, so diameter at most two makes it a star.
+
+Suppose \(n\ge2\) and \(m=n\) or \(n+1\). There are two values \(b<c\) with \(c=2m\). If \(D_z<n\) then \(q_z\ge c\), excluding every smaller entry in its row by (1). A row consisting entirely of \(c\) off the diagonal gives \(q_y=c\) for every neighbor \(y\) of \(z\), by (1) with reference \(z\). This would propagate through \(G\), contrary to the presence of \(b\). Hence \(D_z\ge n\) for all \(z\).
+
+For \(m=n\), the sum of edge resistances now gives \(|E(G)|\le n^2\), so equality holds, every degree is \(n\) and every edge is of type \(b\). All \(n^2\) such entries are used. Every nonedge attains equality in (2) at value \(c\). A vertex and its \(n-1\) nonneighbors therefore have the same open neighborhood of size \(n\). This gives the required complete bipartite graph.
+
+For \(m=n+1\), suppose \(D_i=m+h\) with \(h>0\). Then \(q_i<0\), so its row has only \(b=2n\) off the diagonal and \(q_i=-2nh\). Taking a neighbor as reference gives \(q_i\ge b-2(D_i-1)=-2h\), a contradiction. A degree-\(m\) vertex meeting a pair of value \(c\) would have \(q_i=0\). All its neighbors would be at value \(b\) from it and \(c\) from the opposite endpoint. The pair is a nonedge by (1), and the degree sum is at least \(N\), so it has a common neighbor. This neighbor would meet both a minimum pair and a maximum edge. Thus every endpoint of a \(c\)-pair has degree \(n\). Fix one such endpoint. Its \(m-1\) nonneighbors must all be at value \(c\) by (2), and so also have degree \(n\). Equality in (2) gives identical open neighborhoods. The resulting independent set of size \(m\) exhausts the multiplicity of \(c\). The remaining entries equal \(b\), as required.
+
+For \(n=2\) and \(m\ge4\), the maximum unscaled resistance is one. An edge attaining it would be a bridge, giving resistance greater than one between some two vertices across the cut. Indeed unit current between them must cross that edge and at least one further edge. Let \(e_a,e_b\) count edges of the other two types. The edge sum gives \(4e_a+(m+1)e_b=2m(m+1)\). Since \(e_a\le1\) and \(m+1>4\), we have \(e_a=0\) and \(e_b=2m\). The unique short pair is a nonedge, so (2) forces both degrees to be \(m\), the maximum possible at those endpoints. Their edges exhaust the graph.
+
+\subsection{3. Three distinct values and a degree bound}
+
+We henceforth take \(n\ge3\) and \(d=m-n\ge2\). Write \(\alpha=b-a=d-1\) and \(\beta=c-b=d+1\). Call a pair short, middle or long according as \(S_{ij}\) is \(a,b\) or \(c\). The set \(P\) consists of vertices with no long partner, \(Q\) of vertices with no short partner, and \(W\) of vertices having both. Members of \(W\) are called mixed. For now \(P\) and \(Q\) can overlap.
+
+If \(W\) is empty, short and long pairs have disjoint endpoint sets. Their multiplicities require at least \(n\) and \(m\) endpoints respectively. This forces equality in both counts, with every pair within each set of its assigned type and all cross pairs middle. Double centering then proves the theorem. Our task for \(d\ge3\) will be to establish precisely this separation.
+
+\textbf{Lemma 1.} Every vertex has degree at least \(n\).
+
+Suppose a vertex \(z\) has degree at most \(n-1\). Then \(q_z\ge c\), so \(z\in Q\). If \(r\) neighbors of \(z\) are at distance \(b\), we have \(q_z=c(n-\deg z)+\beta r\). All other neighbors are joined to \(z\) by long edges and thus belong to \(Q\). If \(S_{zj}=b\) for any \(j\), the local identity gives \(q_z\le b+\alpha r\), since only those \(r\) neighbors could be short to \(j\). This is impossible because \(c>b\) and \(\beta>\alpha\). Thus \(S_{zj}=c\) for every \(j\ne z\).
+
+Put \(Y=N(z)\) and \(U=V\setminus(\{z\}\cup Y)\). Applying the identity with \(j=z\) gives \(q_i=c\) on \(Y\) and \(q_i=0\) on \(U\). In particular \(Y\subseteq Q\). For \(y\in Y\) and any other \(j\in Q\), a middle distance would give \(q_y\le b\) by the local identity. Thus all such pairs are long.
+
+Let \(F\) be any connected component of the induced graph on \(U\). If \(i\in F\) and \(S_{ij}=c\), all neighbors of \(i\) are long to \(j\), by \(q_i=0\). Propagating along paths in \(F\) shows that \(j\) lies outside \(F\) and is long to every vertex of \(F\). Hence there is no long pair in \(F\). In addition, if \(y\) is adjacent to \(x\in F\) but long to any \(i\in F\), propagation from \(i\) with fixed partner \(y\) would make \(xy\) a long edge, contradicting \(q_x=0\). If \(i,j\in F\) had \(S_{ij}=b\), every neighbor of \(i\) would then be at distance \(b\) from \(j\), by the same identity. This property propagates along a path to \(j\) and contradicts \(S_{jj}=0\). Consequently all pairs in \(F\) are short. The multiplicity of \(a\) gives \(|F|\le n\).
+
+Every short pair lies within some such component. Indeed endpoints in \(Y\) or at \(z\) are excluded. For a nonadjacent short pair \(i,j\) the inequality
+
+\[
+ \deg i+\deg j\ge 2m
+\]
+
+follows from (2). Both degrees are at most \(m\) by \(q_i=q_j=0\), so equality holds and both have degree \(m\). Then every neighbor of \(i\) is short to \(i\) because \(\sum_{x\sim i}S_{ix}=2mn\). These \(m\) neighbors all belong to its component of \(U\), contradicting the size bound. Therefore every short pair is adjacent. A singleton component would now belong to \(Q\) and could have no neighbor in \(Y\) because those pairs are long. Connectivity rules this out.
+
+For \(i\in F\) let \(r_i\) count its neighbors in \(Y\). Their distances to \(i\) are all \(b\). Taking \(j\in F\) distinct from \(i\), each of these neighbors must also be at distance \(b\) from \(j\). Indeed it cannot be short to \(j\) and cannot be long to any vertex in \(F\). The local identity at \(i\) with reference \(j\) gives \(0=a-\alpha r_i\). Hence \(r_i=2n/\alpha>0\). The equality \(\sum_{x\sim i}S_{ix}=2mn\) now reads \(2n(|F|-1)+br_i=2mn\), which gives \(|F|+r_i=m\).
+
+Choose a neighbor \(y\in Y\) of \(i\). Every vertex of \(F\) has middle distance to \(y\), and any other member of \(Y\) is long to \(y\). The local identity at \(i\) with reference \(y\) becomes \(0=b-\beta(r_i-1)\). Substituting \(r_i=2n/\alpha\) gives \(2n=d(d-1)\) and \(r_i=d\). Thus every component has order \(m-d=n\). The multiplicity of \(a\) allows exactly one component, so \(\deg z=|Y|=m-1>n-1\), the desired contradiction.
+
+\textbf{Lemma 2.} Every endpoint of a long pair has degree at most \(m-1\).
+
+At such a vertex \(i\), \(q_i\ge0\) gives \(D_i\le m\). At equality \(q_i=0\), every neighbor is short to \(i\) and, by (1), long to any fixed long partner \(j\) of \(i\). The nonadjacent pair \(i,j\) has degree sum at least \(N\) by Lemma 1. A common neighbor would meet a short pair and a long edge, which is impossible.
+
+\subsection{4. Parts differing by two}
+
+Let \(m=n+2\). Here \(a=2n\), \(b=2n+1\), \(c=2n+4\). We first show that no degree exceeds \(m\).
+
+Suppose \(D_i=m+h\) with \(h\ge1\). Since \(q_i\le-2nh<0\), \(i\) has no long partner. Let \(k\) count its middle edges, so \(-q_i=2nh+k\). If \(k>0\), applying (1) to a middle neighbor gives
+
+\[
+ 2nh+k\le 3(D_i-1)-b=n+2+3h.
+\]
+
+Thus \((2n-3)h+k\le n+2\), forcing \(h=1\) and \(n\le4\). For \(n=3\), at most three of the six neighbors are short to \(i\), whereas \(k\le2\). For \(n=4\) we get \(k=1\), so all six short pairs are at \(i\). Take a short neighbor \(j\). Among the other six neighbors let \(v\) be the number long to \(j\). The rest are middle to \(j\), and (1) gives \(6+3v=a-q_i=17\), impossible.
+
+Hence all \(D_i\) neighbors are short to \(i\). For each neighbor \(j\), denote its numbers of short, middle and long partners among the other neighbors by \(s_j,u_j,v_j\). Then
+
+\[
+ s_j+u_j+v_j=n+1+h,\qquad u_j+4v_j=2n(h+1).
+\]
+
+If \(h\ge2\), then \(3v_j\ge2n(h+1)-(n+1+h)\ge5n-3\ge3(n+1)\). This exceeds the total long incidence budget \(m(m-1)\) after summing over more than \(m\) neighbors. For \(h=1\) we get \(4s_j+3u_j=8\), whence \((s_j,u_j,v_j)=(2,0,n)\). The neighbors of \(i\) use \(n(n+3)/2\) long pairs, leaving just one elsewhere.
+
+For \(n=3,4\) the \(n+3\) short pairs at \(i\) already exceed \(\binom n2\). Thus \(n\ge5\). Among the \(n-2\) nonneighbors of \(i\) at least one, say \(y\), has no long pair into \(N(i)\). It follows that
+
+\[
+ 2n=-q_i=\sum_{z\sim i}(S_{zy}-S_{iy})\le n+3,
+\]
+
+a contradiction. This proves the maximum degree bound.
+
+\subsubsection{Identifying the high-degree vertices}
+
+Every nonedge between vertices of degrees at most \(n+1\) is long, since \(2/(n+1)>b/(mn)\). Some vertex has degree \(m\), or else at least \(mn+\binom n2\) edges would be required, exceeding \((n+1)^2=mn+1\). Let \(X\) be the set of degree-\(m\) vertices. By Lemma 2 they have no long partners, and \(q_i\le0\) for each \(i\in X\).
+
+Any two vertices of \(X\) are nonadjacent. Indeed a middle edge between them would force \(q_i\ge b\), and a short edge would give \(q_i\ge a-(m-1)>0\). A middle nonedge between \(i,j\in X\) would force \(q_i=q_j=0\), because neither has a long partner. Both endpoints would have exclusively short neighbors, and every neighbor of \(i\) would be middle to \(j\), contradicting the existence of a common neighbor. Thus every pair in \(X\) is short and attains equality in (2).
+
+Write \(B\) for the common neighborhood of \(X\), of size \(m\). Partition \(B=B_s\cup B_b\) by distance from \(X\), well defined because the members of \(X\) are twins. Put \(k=|B_b|\), so \(q_x=-k\) for \(x\in X\). Let \(T\) be the \(n-|X|\) vertices outside \(X\cup B\). Each \(y\in T\) is middle to \(X\), since a short nonedge would require \(D_y\ge m\). Moreover \(D_y=n+1\), since \(1/n+1/m>b/(mn)\) for a possible degree of \(n\).
+
+Suppose \(T\) is nonempty. No \(y\in T\) can be short to \(w\in B\). Such a pair would be adjacent, with equality in (2), contradicting their different adjacencies to \(X\). Applying (1) at \(x\in X\) with reference \(y\in T\) gives
+
+\[
+ k=3|\{w\in B:S_{wy}=c\}|.
+\]
+
+Also \(y\) has no long edge since \(q_y\le2mn-2n(n+1)=2n<c\). If \(y\) has \(p_y\) short neighbors, then \(q_y=n-1+p_y\). Applying (1) in the reverse direction gives
+
+\[
+ n-1+p_y=|N(y)\cap B_s|\le m-k.
+\]
+
+Thus \(k\le3\). The value \(k=0\) would make \(y\) middle to every vertex of \(B\), hence adjacent to all \(m\) of them, impossible. Therefore \(k=3\), and every \(y\in T\) is adjacent to all \(n-1\) members of \(B_s\).
+
+Each \(u\in B_s\) is now adjacent to the \(n\) vertices of \(X\cup T\), leaving at most one further neighbor inside \(B\). Every nonlong pair inside \(B\) is an edge. Applying (1) at \(x\in X\) with reference \(u\) gives, with \(s,v\) counting short and middle partners of \(u\) in \(B\),
+
+\[
+ 4s+3v=4(m-1)-2n-k=2n+1 .
+\]
+
+But \(s+v\le1\), a contradiction. Thus \(T\) is empty. The \(n\) vertices of \(X\) account for every short pair. All cross pairs are middle and use every middle occurrence, leaving only long pairs inside \(B\). This proves the theorem when \(d=2\).
+
+\subsection{5. Short pairs between mixed vertices}
+
+\textbf{Lemma 3.} If \(d\ge3\), no two mixed vertices form a short pair.
+
+Suppose two mixed vertices form a short pair. By Lemma 2 each has degree at most \(m-1\), so equality must hold in
+
+\[
+\deg u+\deg v+2\,\mathbf1_{u\sim v}\ge 2m.
+\]
+
+Thus they are adjacent twins of degree \(m-1\). Conversely adjacent twins of this degree form a short pair. Equality of closed neighborhoods defines their class \(T\), of size \(t\ge2\). Swapping any two members preserves all resistances. Every short partner of \(w\in T\) outside \(T\) lies in \(P\).
+
+In fact every short partner of \(w\) is a neighbor. If one such partner \(v\) were a nonneighbor, the local identity would give \(q_w\le0\), hence \(q_w=0\), and all neighbors of \(w\) would be short to \(v\). Taking a long partner \(z\) in the same identity, all those neighbors would also be long to \(z\). Each would be mixed, so none could be adjacent to \(z\), since a mixed vertex has \(q_i\le a<c\) and an incident long edge forces \(q_i\ge c\). Nor can \(w\) be adjacent to \(z\). This leaves \(\deg z\le N-2-(m-1)=n-1\), a contradiction.
+
+Let \(U\) be the short neighbors of \(w\) outside \(T\) and \(E\) the middle neighbors, of sizes \(u,r\). The three sets \(T,U,E\) are common to the entire class. A mixed vertex has no incident long edge, so
+
+\[
+t+u+r=m,\qquad q_w=a-\alpha r,\qquad q_w\ge\beta u.
+\]
+
+For the last bound evaluate the identity at a long partner of \(w\), using \(U\subseteq P\). Also \(q_w<\beta t\). Otherwise adding the two lower bounds gives \(\beta m\le4n+(3-d)r\), impossible for \(d\ge3\).
+
+Each \(v\in U\) has degree at least \(m\), since degree \(m-1\) would give the same adjacent twins as above, contrary to \(v\in P\). Hence \(q_v\le0\). Two vertices in \(U\) cannot be middle to each other, as the local identity would give \(q_v\ge\alpha t>0\) from the common short neighbors in \(T\) and the absence of long pairs at the other vertex. Thus every pair within \(T\cup U\) is short. Its size is at most \(n\) by the total short multiplicity. In particular \(r\ge d\). For each \(v\in U\), evaluating \(q_w\) at \(v\) yields \(q_w=a-\alpha|\{y\in E:S_{vy}=b\}|\). Comparing with \(q_w=a-\alpha r\), all of \(E\) is middle to every member of \(U\).
+
+\subsubsection{The middle neighbors}
+
+For every \(y\in E\), the identity for \(q_w\) at \(y\) now gives
+
+\[
+\beta\,|\{x\in E:S_{xy}=c\}|
+=\alpha\bigl(r+1+|\{x\in E:S_{xy}=a\}|\bigr).
+\]
+
+In particular \(y\) has a long partner in \(E\). Since all \(t\) members of \(T\) are neighbors of \(y\) at middle distance from this partner, \(q_y\ge\beta t\).
+
+We show \(E\subseteq Q\). If \(y\in E\) belongs to another mixed twin class of size \(t'\ge2\) arising from a short mixed pair, then \(w\) is in turn a middle neighbor of every member of that class. Applying the preceding inequalities to both classes gives \(\beta t\le q_y<\beta t'\) and \(\beta t'\le q_w<\beta t\), impossible. Any remaining mixed \(y\in E\) has all its short partners in \(P\). Since \(q_y>0\), they are all adjacent to it. Choose such a partner \(v\). It lies outside \(U\), so \(v\) is middle to all of \(T\). Evaluating \(q_y\) at \(v\) gives
+
+\[
+\beta t\le q_y\le a-\alpha t.
+\]
+
+Consequently \(t\le n/d\). For \(d\ge4\) this contradicts \(t\ge m-2n/\alpha> n/d\), by \(2n\ge\alpha r+\beta u\ge\alpha(r+u)\). For \(d=3\) let \(s\ge1\) denote the number of short partners of \(y\). Then \(q_y=2mn-b\deg y+2s\) and \(q_y\ge4s\) by its long partner. This yields \(\deg y<2mn/b=n+2-2/(n+1)\). Thus \(q_y\ge2n-2+2s\ge a\), again impossible. This proves the assertion about \(E\).
+
+\subsubsection{Counting long pairs}
+
+Every member of \(E\) therefore has precisely \(j=\alpha(r+1)/\beta\) long partners in \(E\). We finish by considering the sign of \(q_w\).
+
+If \(q_w>0\), all \(n\) nonneighbors of \(w\) must be long to it. Indeed short nonneighbors have already been excluded, and a middle nonneighbor \(z\) gives \(q_w\le\alpha u\) because all members of \(T\) are middle to \(z\) and those of \(E\) have no short partners. This contradicts \(q_w\ge\beta u\) and \(q_w>0\). Denote these long nonneighbors by \(D\). For \(z\in D\) the local identity gives
+
+\[
+q_w\ge\beta\bigl(u+|\{y\in E:S_{yz}=b\}|\bigr).
+\]
+
+The other pairs from \(z\) to \(E\) are long. Counting long pairs between \(T,D\), between \(E,D\), and inside \(E\) gives
+
+\[
+\binom m2 \ge nt+n(r+u-q_w/\beta)+rj/2
+=n(m-q_w/\beta)+rj/2.
+\]
+
+After multiplication by \(2\beta\) and rearrangement this says
+
+\[
+0\ge(d-3)n^2+\beta n-\beta d\alpha+2\alpha nr+\alpha r(r+1),
+\]
+
+impossible since \(d\ge3\) and \(r(r+1)\ge d(d+1)=d\beta\), leaving at least the positive term \(\beta n\).
+
+If \(q_w=0\), then \(u=0\) and every long partner of \(w\) is long to all members of \(E\). If \(r>d\), then \(j<r-1\), so each \(y\in E\) has a middle partner in \(E\). As the latter has no short partner, \(q_y\le b\), so \(y\) has no incident long edge. Thus no neighbor of \(y\) is long to \(w\). But the local identity evaluated at \(w\) gives \(q_y\ge b+\alpha(t-1)>b\) from the neighbors in \(T\). Finally if \(r=d\), then \(t=n\). Each \(y\in E\) has \(q_y\ge\beta n\), hence \(b\deg y\le2mn-\beta n=bn\) as \(y\in Q\). All its neighbors belong to \(T\). This disconnects \(T\cup E\) from the remaining \(n\) vertices, a final contradiction.
+
+\subsection{6. The remaining mixed vertices}
+
+Let \(d\ge3\) and suppose \(W\) is nonempty. By Lemma 3, all short partners of every \(w\in W\) lie in \(P\). Write \(r_w\) for the number of these partners. No middle edge from \(w\) goes to \(P\), since (1) with that endpoint as reference would give \(q_w\ge b>a\). Put
+
+\[
+ K=\frac{2mn}{b},\qquad k=\lfloor K\rfloor,\qquad \eta=2mn-bk .
+\]
+
+If \(q_w=0\), every neighbor of \(w\) is long to any long partner of \(w\), so no neighbor lies in \(P\). Applying (1) to a short partner then shows that every neighbor is short to that partner. Hence \(N(w)\subseteq W\), all its incident edges are middle, and \(D_w=K\).
+
+If \(q_w>0\), all its short partners are adjacent by (1). A long partner gives \(q_w\ge\beta r_w\) since those short partners are in \(P\). Consequently
+
+\[
+ 0<2r_w\le q_w-\alpha r_w=2mn-bD_w\le a<b .
+\]
+
+Thus \(D_w=k\) and \(\eta>0\). At least one such vertex exists: otherwise the nonempty \(W\) would have no edge to its complement, which contains a short partner in \(P\). As \(K\) is then nonintegral, every \(w\in W\) satisfies the positive case. We have
+
+\[
+ q_w=\eta+\alpha r_w,\qquad 2r_w\le\eta,\qquad \beta r_w\le a.
+ \tag{3}
+\]
+
+In particular \(d\le2n-1\). Also \(n+1\le k\le m-2\), since \(K-n=n(d+1)/b>1\) and \(m-K=m(d-1)/b>1\).
+
+If \(v\in P\) is short to a member of \(W\), (2) gives \(D_v\ge2m-2-k\ge m\). Equality at \(m\) would force twins of different degrees. Hence \(D_v>m\) and \(q_v<0\). This makes \(v\) short to every other vertex of \(P\): a middle pair with reference in \(P\) gives only nonnegative summands in (1). If some \(x\in P\) had no short partner in \(W\), then for any \(w\in W\) the pair \(wx\) would be a middle nonedge. The only neighbors of \(w\) short to \(x\) would be its \(r_w\) partners in \(P\), so \(q_w=\alpha r_w\), contrary to (3). Thus \(P\) is pairwise short and disjoint from \(Q\).
+
+Every middle pair from \(w\in W\) to \(W\cup Q\) is an edge. Indeed at a middle nonedge the positive contributions in (1) could come only from the \(r_w\) neighbors in \(P\), again giving \(q_w\le\alpha r_w\). Conversely every edge from \(w\) into \(W\cup Q\) is middle. The multiplicity of short pairs gives \(|W|+|P|\ge n\), so \(|Q|\le m\).
+
+\subsubsection{Counting common partners}
+
+On the vertex set \(W\) let \(A\) denote the adjacency matrix of the induced graph. Let \(F\) and \(H\) record the edges from \(W\) to \(P\) and \(Q\), respectively. Let \(D\) here denote the symmetric zero-diagonal matrix of \textbf{middle pairs} within \(Q\), regardless of adjacency. Put \(p=|P|\) and \(q=|Q|\).
+
+For \(w\in W\) and \(z\in W\cup Q\), \(z\ne w\), let \(t\) count their common middle partners in \(W\cup Q\) and \(h\) their common short partners in \(P\). We claim
+
+\[
+ \beta t+\alpha h=\eta-2r_w+(\beta k-c)\mathbf1_{\{S_{wz}=b\}}.
+ \tag{4}
+\]
+
+At a long pair the \(r_w\) neighbors in \(P\) contribute \(\beta r_w+\alpha h\) to (1) and the others contribute \(\beta t\). At a middle pair the first group contributes \(\alpha h\), and the others contribute \(b-\beta(k-r_w-1-t)\). Substitution of (3) proves (4). With \(z\in W\) the symmetry of (4) gives the same \(r_w\) for all \(w\). Write this common positive number as \(r\), including when \(|W|=1\).
+
+Writing (4) in blocks gives, with \(J\) of the appropriate dimensions,
+
+\[
+ \beta(A^2+HH^T)+\alpha FF^T
+  =(\beta k-\eta)I+(\eta-2r)J+(\beta k-c)A,
+ \tag{5}
+\]
+
+\[
+ \beta(AH+HD)=(\eta-2r)J+(\beta k-c)H .
+ \tag{6}
+\]
+
+Indeed the diagonal on the left of (5) is \(\beta(k-r)+\alpha r=\beta k-2r\). For a column \(f\) of \(F\) the reference vertex in \(P\) gives
+
+\[
+ Af=\delta f+(\eta/\alpha)\mathbf1,\qquad \delta=k-a/\alpha .
+ \tag{7}
+\]
+
+To see this, (1) at \(w\) gives \(q_w=a-\alpha(k-r-(Af)_w)\) for a short pair and \(q_w=\alpha(r+(Af)_w)\) for a middle pair. Summing (7) over columns, using \(F\mathbf1=r\mathbf1\), proves that \(A\) is regular of degree
+
+\[
+ \ell=\delta+\frac{\eta p}{\alpha r}>\delta\ge1 .
+\]
+
+\subsubsection{A trace contradiction}
+
+Set \(\gamma=k-c/\beta\). The bound \(k\ge n+1\) gives \(\gamma\ge(n-1)(d-1)/(d+1)>0\). We split the trace of \(A\) over three mutually orthogonal invariant subspaces.
+
+\textbf{First subspace.} The column space \(V\) of \(F\) contains \(\mathbf1\) and is invariant by (7). On \(V\cap\mathbf1^\perp\) the map \(A-\delta I\) both takes values in the constants and preserves their orthogonal complement, hence vanishes. Thus the trace on \(V\) equals \(\ell+(\dim V-1)\delta\ge\ell\).
+
+\textbf{Second subspace.} Project each column of \(H\) orthogonally onto \(V^\perp\) to form \(U\), and let \(V'\) be its column space. Since \(H\mathbf1=(k-r-\ell)\mathbf1\), we have \(U\mathbf1=0\). Projecting (6) gives
+
+\[
+ AU=U(\gamma I-D).
+\]
+
+In particular \(V'\) is invariant, and \(D\) preserves \(\ker U\) and its orthogonal complement. By restriction of \(U\) to \((\ker U)^\perp\), the operator \(A\) on \(V'\) is similar to \(\gamma I-D\) on that complement. The complement is perpendicular to the constants, so its eigenvalues \(\lambda_i\) for \(D\) satisfy
+
+\[
+ \sum_i\lambda_i^2\le \|D-J/2\|_F^2=q^2/4 .
+\]
+
+Here the Frobenius norm squared is the sum of squared entries. All \(q^2\) entries of \(D-J/2\) are \(\pm1/2\). The inequality follows by extending an orthonormal eigenbasis of the complement to an orthonormal basis of the full space. As \(\gamma-\lambda\ge-\lambda^2/(4\gamma)\), the trace on \(V'\) is at least \(-q^2/(16\gamma)\). This argument includes an empty \(Q\).
+
+\textbf{Third subspace.} The orthogonal complement of \(V+V'\) is the common kernel of \(F^T,H^T\). On it, (5) implies that each eigenvalue is a root of
+
+\[
+ f(X)=\beta X^2-(\beta k-c)X-\beta k+\eta .
+\]
+
+We have \(f(-1)=\eta-b<0\) and \(f(-2)=2[(n-1)(m-1-k)+\beta]>0\). Hence one root lies strictly between \(-2\) and \(-1\) and the other is positive, since the sum is \(\gamma>0\). A rational root in this negative interval cannot be an eigenvalue of an integer matrix, by the rational root theorem for the monic characteristic polynomial. If the two roots are irrational, they occur with equal multiplicities in this restriction: the common kernel is defined over the rationals and the restricted operator has rational characteristic polynomial. Their sum is positive. The third contribution to the trace is therefore nonnegative.
+
+\clearpage\subsubsection{Completing the trace estimate}
+
+For \(d=3\), \(k=n+1\) and \(\eta=2n-2\) give \(r=1\) by (3). Thus \(\ell=1+(n-1)p\le k-r=n\), forcing \(p=1\), \(\ell=n\) and \(H=0\). The first trace contribution is positive and the second vanishes. This contradicts the zero diagonal of \(A\).
+
+For \(4\le d\le2n-1\) we have \(k\ge n+2\) exactly when \(n(d-3)\ge2(d-1)\). The exceptions \((n,d)=(3,4),(4,4),(5,4),(3,5)\) give \(\eta=6,9,12,8\) respectively, each violating \(\eta+\alpha\le a\). In the remaining range,
+
+\[
+ 4\delta-m\ge3n+8-d-\frac{8n}{d-1},\qquad
+ 4\gamma-m\ge3n-d-\frac{8(n-1)}{d+1}.
+\]
+
+Both right sides are concave functions of \(d\). At \(4\) their values are \(n/3+4\) and \((7n-12)/5\). At \(2n-1\) they are \(n+9-4n/(n-1)\) and \(n-3+4/n\). The four endpoint values are positive for \(n\ge3\), so both lower bounds are positive throughout the interval. Thus \(16\gamma\delta>m^2\ge q^2\), and
+
+\[
+ 0=\operatorname{tr}A\ge\ell-\frac{q^2}{16\gamma}>0 .
+\]
+
+This final contradiction excludes all mixed vertices. The separation argument of Section 3 recovers the labeled resistance matrix up to permutation, and hence the graph. This completes the proof.
+
+\subsection{7. Sources and reproducibility}
+
+\textbf{{[}1{]}} Xiang-Yang Liu, Xiang-Feng Pan, Yong-Yi Jin and Li-Cheng Li. \href{https://arxiv.org/abs/2512.14195}{Characterization of Complete Bipartite Graphs via Resistance Spectra}, arXiv:2512.14195v1, 2025. See especially \href{https://arxiv.org/html/2512.14195v1\#S4}{Conjecture 4.1}.
+
+\textbf{{[}2{]}} Yusuke Saito. \href{https://github.com/retortpasta/complete-bipartite-resistance-spectrum/blob/8b1f4ec8367eec994ea790164b6199f7f7775684/paper/main.pdf}{Recovering complete bipartite graphs from resistance data}, initial note, 11 December 2026. The present manuscript supersedes that partial result.
+
+The \href{https://github.com/retortpasta/complete-bipartite-resistance-spectrum}{reproduction materials} check rational examples, polynomial identities and the trace estimates. A separate census repeats the small-order experiments of {[}2{]}. The proof above uses neither the census nor a numerical eigenvalue calculation. OpenAI Codex assisted with the proof, calculations, review and writing. This manuscript has not undergone external peer review.
 
 \end{document}
